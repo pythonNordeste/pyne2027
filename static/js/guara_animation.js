@@ -195,6 +195,7 @@
             'hero': { tag: 'Boas-vindas', text: 'Sobrevoando Parnaíba 2027! 🪶' },
             'about': { tag: 'Comunidade & Raízes', text: '10+ anos de história nordestina 🌵' },
             'destination': { tag: 'Delta & Porto', text: 'Casarões e o santuário dos Guarás 🏝️' },
+            'sponsorship': { tag: 'Patrocínio', text: 'Voe junto com a comunidade 🤝' },
             'footer': { tag: 'Comunidade', text: 'Pessoas > Tecnologia ❤️' }
         };
 

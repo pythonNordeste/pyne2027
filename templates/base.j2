@@ -112,7 +112,8 @@
                 <div class="navbar-menu" id="navbar-menu">
                     <ul class="navbar-links">
                         {% if nav and nav.links %}
-                            {% for link in nav.links %}
+                            {% set has_sponsorship_plan = sponsorship and sponsorship.plan and (sponsorship.plan.pt_br or sponsorship.plan.en_us) %}
+                            {% for link in nav.links if has_sponsorship_plan or not link.url.endswith('#sponsorship') %}
                             <li><a href="{{ link.url }}" class="nav-link">{{ link.label }}</a></li>
                             {% endfor %}
                         {% else %}
@@ -120,6 +121,9 @@
                             <li><a href="index.html#about" class="nav-link">Sobre</a></li>
                             <li><a href="index.html#destination" class="nav-link">Destino</a></li>
                             <li><a href="index.html#venue" class="nav-link">Local</a></li>
+                            {% if sponsorship and sponsorship.plan and (sponsorship.plan.pt_br or sponsorship.plan.en_us) %}
+                            <li><a href="index.html#sponsorship" class="nav-link">Patrocínio</a></li>
+                            {% endif %}
                             <li><a href="cdc.html" class="nav-link">Código de Conduta</a></li>
                         {% endif %}
                     </ul>

@@ -37,6 +37,24 @@ def test_referenced_theme_assets_exist():
             )
 
 
+def test_sponsorship_plan_files_exist():
+    settings = load_settings()
+    plan = (settings.get("sponsorship") or {}).get("plan") or {}
+
+    assert set(plan) <= {"pt_br", "en_us"}, (
+        "sponsorship.plan aceita apenas as chaves 'pt_br' e 'en_us'."
+    )
+    assert plan.get("pt_br"), "O plano de patrocínio em pt-br deve estar configurado."
+    for lang, path in plan.items():
+        if path and not path.startswith("http"):
+            assert Path(path).exists(), (
+                f"O plano de patrocínio '{lang}' aponta para '{path}', que não existe."
+            )
+            assert path.endswith(".pdf"), (
+                f"O plano de patrocínio '{lang}' deve ser um PDF."
+            )
+
+
 def test_render_generates_dist_and_index_html():
     render()
     assert output_folder.exists(), "A pasta dist/ não foi gerada."
@@ -406,3 +424,41 @@ def test_local_css_and_js_are_versioned_for_cache_busting():
         assert re.search(r"\?v=[0-9a-f]{10}$", asset), (
             f"O asset '{asset}' não tem ?v=<hash>; o navegador pode servir uma versão antiga do cache."
         )
+
+
+def test_sponsorship_section_shows_configured_plans(render_with):
+    settings = load_settings()
+    plan = {
+        "pt_br": "static/doc/sponsorship-plan-pt-br.pdf",
+        "en_us": "https://example.com/sponsorship-plan-en-us.pdf",
+    }
+    render_with(sponsorship={**settings.get("sponsorship", {}), "plan": plan})
+    index_html = (output_folder / "index.html").read_text(encoding="utf-8")
+
+    assert '<section id="sponsorship"' in index_html
+    assert 'href="index.html#sponsorship"' in index_html
+    assert f'href="{plan["pt_br"]}"' in index_html
+    assert f'href="{plan["en_us"]}"' in index_html
+    assert 'id="btn-sponsorship-pt-br"' in index_html
+    assert 'id="btn-sponsorship-en-us"' in index_html
+    assert (output_folder / plan["pt_br"]).exists(), (
+        "O PDF do plano de patrocínio deve ser copiado para o dist/."
+    )
+
+
+def test_sponsorship_section_hides_missing_language(render_with):
+    settings = load_settings()
+    plan = {"pt_br": "static/doc/sponsorship-plan-pt-br.pdf", "en_us": ""}
+    render_with(sponsorship={**settings.get("sponsorship", {}), "plan": plan})
+    index_html = (output_folder / "index.html").read_text(encoding="utf-8")
+
+    assert 'id="btn-sponsorship-pt-br"' in index_html
+    assert 'id="btn-sponsorship-en-us"' not in index_html
+
+
+def test_sponsorship_section_hidden_without_plans(render_with):
+    render_with(sponsorship={"plan": {"pt_br": "", "en_us": ""}})
+    index_html = (output_folder / "index.html").read_text(encoding="utf-8")
+
+    assert '<section id="sponsorship"' not in index_html
+    assert 'href="index.html#sponsorship"' not in index_html

@@ -551,6 +551,31 @@ body {
 }
 
 /* ==========================================================================
+   Sponsorship Section (Plano de Patrocínio)
+   ========================================================================== */
+
+.sponsorship-section {
+    padding: 5rem 1.5rem 4rem;
+    background: linear-gradient(145deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    text-align: center;
+}
+
+.sponsorship-section .section-tag,
+.sponsorship-section .section-title,
+.sponsorship-section .section-subtitle {
+    color: var(--accent-color);
+}
+
+.sponsorship-buttons {
+    margin-bottom: 0;
+}
+
+.sponsorship-buttons .btn:focus-visible {
+    outline: 3px solid var(--text-dark);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
    Destination Section (Galeria de Parnaíba)
    ========================================================================== */
 
@@ -1090,7 +1115,8 @@ body {
     }
 
     .destination-section,
-    .venue-section {
+    .venue-section,
+    .sponsorship-section {
         padding: 3.5rem 1rem 2.5rem;
     }
 

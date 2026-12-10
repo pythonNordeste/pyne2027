@@ -360,6 +360,34 @@
     </section>
     {% endif %}
 
+    <!-- Patrocínio: botões para o plano de patrocínio em cada idioma configurado -->
+    {% set sponsorship = sponsorship or {} %}
+    {% set plan = sponsorship.plan or {} %}
+    {% if plan.pt_br or plan.en_us %}
+    <section id="sponsorship" class="sponsorship-section">
+        <div class="section-header">
+            <span class="section-tag"><i class="fa-solid fa-handshake" aria-hidden="true"></i> {{ sponsorship.tag or 'Patrocínio' }}</span>
+            <h2 class="section-title"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> {{ sponsorship.title or 'Patrocine a ' ~ event.name }}</h2>
+            {% if sponsorship.subtitle %}
+            <p class="section-subtitle">{{ sponsorship.subtitle }}</p>
+            {% endif %}
+        </div>
+
+        <div class="action-buttons sponsorship-buttons">
+            {% if plan.pt_br %}
+            <a href="{{ plan.pt_br }}" target="_blank" rel="noopener noreferrer" hreflang="pt-BR" type="application/pdf" class="btn btn-primary" id="btn-sponsorship-pt-br">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Plano de Patrocínio (Português)
+            </a>
+            {% endif %}
+            {% if plan.en_us %}
+            <a href="{{ plan.en_us }}" target="_blank" rel="noopener noreferrer" hreflang="en-US" type="application/pdf" class="btn btn-secondary" id="btn-sponsorship-en-us" lang="en">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Sponsorship Plan (English)
+            </a>
+            {% endif %}
+        </div>
+    </section>
+    {% endif %}
+
     <!-- Camada Dinâmica da Revoada dos Guarás (Easter Egg) -->
     <div id="revoada-canvas-container" class="revoada-container" aria-hidden="true"></div>
     <div id="revoada-toast" class="revoada-toast" role="status" aria-live="polite">

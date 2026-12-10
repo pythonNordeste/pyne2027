@@ -116,6 +116,18 @@ actions:
   call_for_papers_url: ""     # Link do Pretalx / Submissão de palestras
   schedule_url: ""            # Grade de palestras
 
+# Seção de Patrocínio
+# A seção só aparece no site se pelo menos um plano (pt_br ou en_us) estiver preenchido.
+sponsorship:
+  tag: "Patrocínio"
+  title: "Patrocine a Python Nordeste"
+  subtitle: "Apoie o maior evento de Python do Nordeste e conecte sua marca a uma comunidade que coloca pessoas acima da tecnologia."
+  # Plano de patrocínio em PDF por idioma.
+  # Aceita caminho relativo (arquivo em static/) ou URL completa. Se vazio, o botão do idioma é escondido.
+  plan:
+    pt_br: "static/doc/sponsorship-plan-pt-br.pdf"
+    en_us: ""                   # Ex: "static/doc/sponsorship-plan-en-us.pdf"
+
 # Código de Conduta (obrigatório em eventos da comunidade)
 code_of_conduct_url: "https://apyb.python.org.br/pythonbrasil/cdc/"
 code_of_conduct:
@@ -134,6 +146,8 @@ nav:
       url: "index.html#destination"
     - label: "Local"
       url: "index.html#venue"
+    - label: "Patrocínio"
+      url: "index.html#sponsorship"
     - label: "Código de Conduta"
       url: "cdc.html"
 
